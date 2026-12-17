@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Malik Haider, software and AI engineer</title>
+  <meta name="description" content="Malik Haider is a full-stack engineer who builds LLM features into insurance software, plus open-source AI projects with their test results: document Q&amp;A, a read-only SQL agent, invoice extraction, prompt evaluation and intent classification.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Malik Haider, software and AI engineer">
+  <meta property="og:description" content="Full-stack engineer since 2022, mostly on insurance software, now building LLM features into it. Open-source AI projects with their test results.">
+  <meta property="og:url" content="https://haider-malik-dev.github.io/">
+  <link rel="canonical" href="https://haider-malik-dev.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700&amp;family=Schibsted+Grotesk:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <nav class="bar-inner" aria-label="Sections">
+      <ul class="bar-sections">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <ul class="bar-profiles">
+        <li><a href="https://github.com/Haider-Malik-dev">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/haider-malik-dev">LinkedIn</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="intro" aria-labelledby="name">
+      <h1 id="name">Malik Haider</h1>
+      <p class="role">Software engineer now working on AI. Based in Rawalpindi, Pakistan, and working remotely.</p>
+      <ul class="profiles">
+        <li><a href="https://github.com/Haider-Malik-dev">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/haider-malik-dev">LinkedIn</a></li>
+      </ul>
+
+      <div class="summary">
+        <p class="lede">
+          I've been a full-stack engineer since 2022, mostly on insurance software, and now I build LLM features into it.
+          At One Day Event Insurance I
+          <mark data-note="1">rebuilt the platform as a Laravel API with a React and TypeScript front end</mark><a class="ref" href="#note-1" id="ref-1" aria-label="Note 1">1</a>
+          and now work on
+          <mark data-note="2">an AI CRM that sorts incoming messages and drafts replies for a person to approve</mark><a class="ref" href="#note-2" id="ref-2" aria-label="Note 2">2</a>.
+          Outside work I build
+          <mark data-note="3">small open-source AI projects that ship with their tests</mark><a class="ref" href="#note-3" id="ref-3" aria-label="Note 3">3</a>.
+        </p>
+
+        <ol class="notes" aria-label="Notes">
+          <li id="note-1" data-note="1">Migrated from CodeIgniter, including the quote engine, Stripe payments and partner portals. <a href="#platform">Details</a></li>
+          <li id="note-2" data-note="2">Email, WhatsApp and live chat. <a href="#crm">Details</a></li>
+          <li id="note-3" data-note="3">Five so far. Each one is listed below with its measured result or its hard limits. <a href="#projects">See the list</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Open-source AI projects</h2>
+
+      <div class="ledger">
+        <details class="entry" id="docqa-rag" open>
+          <summary>
+            <span class="entry-name">docqa-rag</span>
+            <span class="entry-what">Answers questions about a folder of documents and cites the file and page</span>
+            <span class="entry-proof">Right file in the top five for 30 of 30 test questions</span>
+          </summary>
+          <div class="entry-body">
+            <div class="entry-text">
+              <p>Point it at PDFs, Markdown and text files and ask questions; answers are a few sentences long and cite the file and page. Retrieval combines local embeddings with BM25 keyword search. When the retrieved passages don't contain the answer, it says so.</p>
+              <figure class="output">
+                <pre><code>30 questions | 7 files, 29 chunks | embeddings: BAAI/bge-small-en-v1.5
+
+mode       hit@1   hit@5   MRR@10
+dense      0.900   1.000    0.936
+bm25       0.933   0.967    0.954
+hybrid     0.900   1.000    0.940</code></pre>
+                <figcaption>Output of <code>docqa eval</code> on the 30 labelled questions in the repo.</figcaption>
+              </figure>
+            </div>
+            <div class="entry-meta">
+              <p class="stack">Python, fastembed, BM25, FastAPI, Claude API</p>
+              <p><a href="https://github.com/Haider-Malik-dev/docqa-rag">Code on GitHub</a></p>
+            </div>
+          </div>
+        </details>
+
+        <details class="entry" id="sql-agent">
+          <summary>
+            <span class="entry-name">sql-agent</span>
+            <span class="entry-what">Answers plain-English questions about a SQLite database</span>
+            <span class="entry-proof">One SELECT per query, read-only, 200-row cap, 5-second timeout</span>
+          </summary>
+          <div class="entry-body">
+            <div class="entry-text">
+              <p>Claude looks up the tables and their columns with tool calls, writes SQL, and when a query fails it reads the error and tries again. Each run is saved as a trace. The SQL comes from the model, so the code treats it as untrusted:</p>
+              <ul class="limits">
+                <li>The database connection is read-only, so SQLite itself refuses writes.</li>
+                <li>sqlglot rejects anything other than a single SELECT before it reaches the database.</li>
+                <li>At most 200 rows go back to the model, with a note when the result was cut.</li>
+                <li>Queries that run longer than 5 seconds are stopped.</li>
+                <li>The loop ends after 12 model calls per question.</li>
+              </ul>
+            </div>
+            <div class="entry-meta">
+              <p class="stack">Python, Claude tool use, sqlglot, SQLite, FastAPI</p>
+              <p><a href="https://github.com/Haider-Malik-dev/sql-agent">Code on GitHub</a></p>
+            </div>
+          </div>
+        </details>
+
+        <details class="entry" id="invoice-extractor">
+          <summary>
+            <span class="entry-name">invoice-extractor</span>
+            <span class="entry-what">Turns invoice PDFs and images into typed, checked data</span>
+            <span class="entry-proof">If line items, tax and total don't add up, a person reviews it</span>
+          </summary>
+          <div class="entry-body">
+            <div class="entry-text">
+              <p>Claude's structured outputs fill Pydantic models: amounts as decimals, dates as dates, currencies as ISO codes. Accounting rules then compare line items, subtotal, tax and total, and an invoice that fails goes to review.</p>
+              <p>The evaluation set is 18 generated invoices in three layouts, nine currencies, six date formats and four number formats, scored field by field. There are no accuracy figures yet; those need a run against the API.</p>
+            </div>
+            <div class="entry-meta">
+              <p class="stack">Python, Claude structured outputs, Pydantic, FastAPI, Docker</p>
+              <p><a href="https://github.com/Haider-Malik-dev/invoice-extractor">Code on GitHub</a></p>
+            </div>
+          </div>
+        </details>
+
+        <details class="entry" id="llm-evals">
+          <summary>
+            <span class="entry-name">llm-evals</span>
+            <span class="entry-what">Scores prompt variants against test cases on every change</span>
+            <span class="entry-proof">CI fails when a variant's pass rate drops below the threshold</span>
+          </summary>
+          <div class="entry-body">
+            <div class="entry-text">
+              <p>Test cases live in YAML next to the prompt. Every variant runs against them and is scored with checks that range from exact match to an LLM judge. Responses are cached, each run reports its estimated cost, and two runs can be compared case by case.</p>
+            </div>
+            <div class="entry-meta">
+              <p class="stack">Python, asyncio, SQLite, Jinja2, GitHub Actions</p>
+              <p><a href="https://github.com/Haider-Malik-dev/llm-evals">Code on GitHub</a></p>
+            </div>
+          </div>
+        </details>
+
+        <details class="entry" id="intent-classifier">
+          <summary>
+            <span class="entry-name">intent-classifier</span>
+            <span class="entry-what">Sorts banking support messages into 77 intents</span>
+            <span class="entry-proof">88.9% test accuracy for the baseline on 3,080 messages</span>
+          </summary>
+          <div class="entry-body">
+            <div class="entry-text">
+              <p>A DistilBERT fine-tuning pipeline for the BANKING77 dataset, with a TF-IDF and logistic regression baseline trained on the same split and served through FastAPI. The baseline's regularisation was picked on validation macro-F1. The DistilBERT run is still to do.</p>
+              <figure class="output">
+                <table>
+                  <thead>
+                    <tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">Macro-F1</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>TF-IDF + logistic regression</td><td>0.8886</td><td>0.8889</td></tr>
+                  </tbody>
+                </table>
+                <figcaption>BANKING77 test split, 3,080 messages, CPU only.</figcaption>
+              </figure>
+            </div>
+            <div class="entry-meta">
+              <p class="stack">Python, Hugging Face Transformers, PyTorch, scikit-learn, FastAPI</p>
+              <p><a href="https://github.com/Haider-Malik-dev/intent-classifier">Code on GitHub</a></p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="block" id="work" aria-labelledby="work-title">
+      <h2 id="work-title">At work</h2>
+      <p class="section-note">These are company projects, so there's no code to link to.</p>
+
+      <h3 class="group">AI</h3>
+      <article class="job" id="crm">
+        <h4>Insure123 AI CRM</h4>
+        <p>Classifies incoming email, WhatsApp and live-chat messages, drafts replies from each contact's history and suggests next steps on deals. Nothing the AI proposes is sent until a person approves it.</p>
+        <p class="stack">TypeScript, Supabase edge functions, LLM APIs</p>
+      </article>
+
+      <h3 class="group">Software engineering</h3>
+      <article class="job" id="platform">
+        <h4>One Day Event Insurance platform</h4>
+        <p>Rebuilt from CodeIgniter as a Laravel REST API with a React and TypeScript single-page app. I built the online quote engine, lead capture, and the Stripe payment flow with PDF policy documents and invoices, plus affiliate and partner portals and an admin back office with token-based authentication. I also look after deployment: nginx, queue workers and automated browser tests.</p>
+        <p class="stack">Laravel, React, TypeScript, MySQL, Stripe, nginx</p>
+      </article>
+
+      <article class="job">
+        <h4>Insure123 broker platform</h4>
+        <p>Ten online quote journeys, a client portal, an affiliate portal and a CRM for staff.</p>
+        <p class="stack">Laravel 12, React, TypeScript, MySQL</p>
+      </article>
+
+      <article class="job">
+        <h4>i23.ai partner sites</h4>
+        <p>An event insurance site with live quotes from an upstream provider and Stripe checkout, and agency sites whose quote journeys feed a staff CRM.</p>
+        <p class="stack">React, Laravel, Stripe, MySQL</p>
+      </article>
+    </section>
+
+    <section class="block" id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <ol class="timeline">
+        <li>
+          <p class="when">Jul 2023 to now</p>
+          <div>
+            <h3>Senior Software Engineer, One Day Event Insurance</h3>
+            <p>Full-time and remote, for a company in California. Full-stack work on the company's insurance platforms, and now the AI features built on them.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">Jul 2022 to Sep 2023</p>
+          <div>
+            <h3>Junior Software Engineer, Ibex Dynamics</h3>
+            <p>Rawalpindi. Built responsive client websites with the senior developers and designers, and helped coordinate the team's work.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="education">Education: Virtual University of Pakistan</p>
+    </section>
+
+    <section class="block" id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <dl class="skills">
+        <div>
+          <dt>AI and machine learning</dt>
+          <dd>Python, LLM APIs (Claude, OpenAI, Gemini), retrieval-augmented generation, tool-using agents, structured outputs, prompt evaluation, Hugging Face Transformers, PyTorch, scikit-learn, FastAPI</dd>
+        </div>
+        <div>
+          <dt>Software engineering</dt>
+          <dd>PHP, Laravel, React, TypeScript, MySQL, REST APIs, Supabase, Stripe, nginx, Docker, Git and GitHub Actions</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="block contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p>The quickest way to reach me is a message on <a href="https://www.linkedin.com/in/haider-malik-dev">LinkedIn</a>. The code for the projects above is on <a href="https://github.com/Haider-Malik-dev">GitHub</a>.</p>
+    </section>
+  </main>
+
+  <script>
+    // Link each highlighted phrase to its note, both ways, on hover and keyboard focus.
+    document.querySelectorAll('mark[data-note]').forEach(function (mark) {
+      var n = mark.getAttribute('data-note');
+      var group = [mark, document.getElementById('ref-' + n), document.getElementById('note-' + n)];
+      function on() { group.forEach(function (g) { g.classList.add('is-active'); }); }
+      function off() { group.forEach(function (g) { g.classList.remove('is-active'); }); }
+      group.forEach(function (t) {
+        t.addEventListener('mouseenter', on);
+        t.addEventListener('mouseleave', off);
+        t.addEventListener('focusin', on);
+        t.addEventListener('focusout', off);
+      });
+    });
+
+    // A link to a project row opens it.
+    function openFromHash() {
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      if (target && target.tagName === 'DETAILS') target.open = true;
+    }
+    window.addEventListener('hashchange', openFromHash);
+    openFromHash();
+
+    // Mark the section in view in the top bar.
+    var links = document.querySelectorAll('.bar-sections a');
+    if ('IntersectionObserver' in window) {
+      var current = null;
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) current = e.target.id;
+        });
+        mark();
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      // The contact section is short, so at the very bottom of the page it wins.
+      window.addEventListener('scroll', function () {
+        var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        if (atBottom && current !== 'contact') { current = 'contact'; mark(); }
+      }, { passive: true });
+      function mark() {
+        links.forEach(function (a) {
+          if (a.getAttribute('href') === '#' + current) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      }
+      ['projects', 'work', 'experience', 'contact'].forEach(function (id) {
+        observer.observe(document.getElementById(id));
+      });
+    }
+  </script>
+</body>
+</html>
