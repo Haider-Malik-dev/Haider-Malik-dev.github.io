@@ -375,7 +375,6 @@ h3.group:first-of-type {
   font-size: 0.9375rem;
   line-height: 1.45;
   color: var(--ink);
-  font-variant-numeric: tabular-nums;
 }
 
 .entry-body {
@@ -436,11 +435,14 @@ h3.group:first-of-type {
   font-size: inherit;
 }
 
+.output .table-scroll {
+  overflow-x: auto;
+}
+
 .output table {
   border-collapse: collapse;
   font-family: var(--sans);
   font-size: 0.9375rem;
-  font-variant-numeric: tabular-nums;
 }
 
 .output th,
