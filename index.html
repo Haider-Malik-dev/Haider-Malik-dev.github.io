@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Malik Haider, software and AI engineer</title>
-  <meta name="description" content="Malik Haider is a full-stack engineer who builds LLM features into insurance software, plus open-source AI projects with their test results: document Q&amp;A, an MCP server for insurance data, claim frequency models, PII redaction, prompt injection checks, a read-only SQL agent, an API gateway, tracing, intent classification, invoice extraction, prompt evaluation and Claude Code skills.">
+  <meta name="description" content="Malik Haider is a full-stack engineer who builds LLM features into insurance software, plus open-source AI projects with their test results: document Q&amp;A, an MCP server for insurance data, claim frequency models, PII redaction, prompt injection checks, a read-only SQL agent, an API gateway, tracing, intent classification, invoice extraction, prompt evaluation and Claude Code skills. Also five animated concept websites in React.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Malik Haider, software and AI engineer">
   <meta property="og:description" content="Full-stack engineer since 2022, mostly on insurance software, now building LLM features into it. Open-source AI projects with their test results.">
@@ -23,6 +23,7 @@
     <nav class="bar-inner" aria-label="Sections">
       <ul class="bar-sections">
         <li><a href="#projects">Projects</a></li>
+        <li class="bar-websites"><a href="#websites">Websites</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -420,6 +421,57 @@ README.md:23  0.0198     NO SOURCE
       </div>
     </section>
 
+    <section class="block" id="websites" aria-labelledby="websites-title">
+      <h2 id="websites-title">Websites</h2>
+      <p class="section-note">Five concept designs for invented businesses, each built around one movement. There are no photos or stock art; everything is drawn in code. 70 tests check the details, such as that the gear's teeth never cut into each other.</p>
+
+      <ul class="sites">
+        <li class="site-wide">
+          <a href="https://haider-malik-dev.github.io/react-motion-sites/norrvik/">
+            <img src="previews/norrvik.jpg" srcset="previews/norrvik.jpg 1200w, previews/norrvik-large.jpg 1920w" sizes="(min-width: 64rem) 60.5rem, calc(100vw - 3rem)" width="1200" height="630" loading="lazy" alt="A steel gear in 3D beside the words The gear that works by bending">
+            <span class="site-name">Norrvik</span>
+          </a>
+          <p class="site-what">Gears for robot joints</p>
+          <p>Scrolling takes a strain wave gear apart in real-time 3D, goes in close on its teeth and ends inside a robot arm. Then you size a joint, and the arm changes to match.</p>
+        </li>
+        <li>
+          <a href="https://haider-malik-dev.github.io/react-motion-sites/skerry-line/">
+            <img src="previews/skerry-line.jpg" width="1200" height="630" loading="lazy" alt="A nautical chart with a ferry at the island of Ansey">
+            <span class="site-name">Skerry Line</span>
+          </a>
+          <p class="site-what">An island ferry</p>
+          <p>Scrolling sails the boat along a nautical chart and stops at each port. The timetable finds your next boat.</p>
+        </li>
+        <li>
+          <a href="https://haider-malik-dev.github.io/react-motion-sites/cone-nine/">
+            <img src="previews/cone-nine.jpg" width="1200" height="630" loading="lazy" alt="A glowing pot in a kiln at 1,000 degrees">
+            <span class="site-name">Cone Nine</span>
+          </a>
+          <p class="site-what">A pottery studio</p>
+          <p>Scrolling fires a pot from 20 to 1,280&nbsp;°C, and the page takes its colours from the kiln. Then you pick a glaze.</p>
+        </li>
+        <li>
+          <a href="https://haider-malik-dev.github.io/react-motion-sites/loose-strings/">
+            <img src="previews/loose-strings.jpg" width="1200" height="630" loading="lazy" alt="The words Loose Strings hanging on strings">
+            <span class="site-name">Loose Strings</span>
+          </a>
+          <p class="site-what">A puppet festival</p>
+          <p>The title hangs on twelve strings you can pull. Choose a show and a marionette acts it out.</p>
+        </li>
+        <li>
+          <a href="https://haider-malik-dev.github.io/react-motion-sites/dry-bunting/">
+            <img src="previews/dry-bunting.jpg" width="1200" height="630" loading="lazy" alt="A crowd in the rain under a yellow and white umbrella">
+            <span class="site-name">Dry Bunting</span>
+          </a>
+          <p class="site-what">Weather cover for events</p>
+          <p>The umbrella is as wide as the cover you choose, and the rain lands on whoever is left outside it.</p>
+        </li>
+      </ul>
+
+      <p class="stack">React, TypeScript, GSAP, Three.js, Vite</p>
+      <p class="sites-links"><a href="https://haider-malik-dev.github.io/react-motion-sites/">All five on one page</a> <a href="https://github.com/Haider-Malik-dev/react-motion-sites">Code on GitHub</a></p>
+    </section>
+
     <section class="block" id="work" aria-labelledby="work-title">
       <h2 id="work-title">At work</h2>
       <p class="section-note">These are company projects, so there's no code to link to.</p>
@@ -536,7 +588,7 @@ README.md:23  0.0198     NO SOURCE
           else a.removeAttribute('aria-current');
         });
       }
-      ['projects', 'work', 'experience', 'contact'].forEach(function (id) {
+      ['projects', 'websites', 'work', 'experience', 'contact'].forEach(function (id) {
         observer.observe(document.getElementById(id));
       });
     }

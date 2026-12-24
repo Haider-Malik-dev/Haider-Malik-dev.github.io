@@ -470,6 +470,66 @@ h3.group:first-of-type {
   color: var(--muted);
 }
 
+/* Websites: pictures of the work, so they use the full page width. */
+
+.sites {
+  display: grid;
+  gap: 3rem 2rem;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.sites a {
+  display: block;
+  text-decoration: none;
+}
+
+.sites img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+
+.site-name {
+  display: block;
+  margin-top: 1rem;
+  font-size: 1.3125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.sites a:hover .site-name {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+.sites p {
+  max-width: var(--text);
+  margin: 0;
+}
+
+.sites .site-what {
+  margin-bottom: 0.5rem;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.sites-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0.35rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
 /* Work */
 
 .job {
@@ -530,6 +590,14 @@ h3.group:first-of-type {
 /* Medium screens: project name beside its description. */
 
 @media (min-width: 44rem) {
+  .sites {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .site-wide {
+    grid-column: 1 / -1;
+  }
+
   .entry summary {
     grid-template-columns: 10.5rem minmax(0, 1fr);
     column-gap: 1.5rem;
@@ -642,8 +710,15 @@ h3.group:first-of-type {
     display: none;
   }
 
-  .bar ul {
-    gap: 1.25rem;
+  .bar-inner {
+    font-size: 0.875rem;
+  }
+
+  .bar .bar-sections {
+    flex: 1;
+    justify-content: space-between;
+    gap: 0.5rem;
+    max-width: 24rem;
   }
 
   .lede {
@@ -656,6 +731,13 @@ h3.group:first-of-type {
 
   .entry-meta {
     margin-top: 1.25rem;
+  }
+}
+
+/* Five links do not fit in the bar on the smallest phones. */
+@media (max-width: 22rem) {
+  .bar-websites {
+    display: none;
   }
 }
 
