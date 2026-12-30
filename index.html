@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Malik Haider, software and AI engineer</title>
-  <meta name="description" content="Malik Haider is a full-stack engineer who builds LLM features into insurance software, plus open-source AI projects with their test results: document Q&amp;A, an MCP server for insurance data, smog forecasts, scam text triage, claim frequency models, leaf disease checks, PII redaction, prompt injection checks, a read-only SQL agent, an API gateway, tracing, intent classification, invoice extraction, prompt evaluation and Claude Code skills. Also eleven animated concept websites in React.">
+  <meta name="description" content="Malik Haider is a full-stack engineer who builds LLM features into insurance software, plus open-source AI projects with their test results: document Q&amp;A, an MCP server for insurance data, smog forecasts, scam text triage, complaint waiting times, voice message search, Roman Urdu, claim frequency models, leaf disease checks, PII redaction, prompt injection checks, a read-only SQL agent, an API gateway, tracing, intent classification, invoice extraction, prompt evaluation and Claude Code skills. Also eleven animated concept websites in React.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Malik Haider, software and AI engineer">
   <meta property="og:description" content="Full-stack engineer since 2022, mostly on insurance software, now building LLM features into it. Open-source AI projects with their test results.">
@@ -58,7 +58,7 @@
         <ol class="notes" aria-label="Notes">
           <li id="note-1" data-note="1">Migrated from CodeIgniter, including the quote engine, Stripe payments and partner portals. <a href="#platform">Details</a></li>
           <li id="note-2" data-note="2">Email, WhatsApp and live chat. <a href="#crm">Details</a></li>
-          <li id="note-3" data-note="3">Fifteen so far. Each one is listed below with its measured result or its hard limits. <a href="#projects">See the list</a></li>
+          <li id="note-3" data-note="3">Eighteen so far. Each one is listed below with its measured result or its hard limits. <a href="#projects">See the list</a></li>
         </ol>
       </div>
     </section>
@@ -184,6 +184,88 @@ Next: Check the account in the bank's own app, or call the number
             <div class="entry-meta">
               <p class="stack">Python, scikit-learn, SciPy, pandas, Typer</p>
               <p><a href="https://github.com/Haider-Malik-dev/scam-triage">Code on GitHub</a></p>
+            </div>
+          </div>
+        </details>
+
+        <details class="entry" id="complaint-wait">
+          <summary>
+            <span class="entry-name">complaint-wait</span>
+            <span class="entry-what">Says whether a complaint to New York's 311 line is taking unusually long, and what to expect from here</span>
+            <span class="entry-proof">Its "nine in ten are closed by then" figure held for 86.0% of 52,089 later complaints, a little short of 90%</span>
+          </summary>
+          <div class="entry-body">
+            <div class="entry-text">
+              <p>It draws waiting-time curves from 152,602 requests as the records stood on 1 January 2025, and counts the ones still open instead of leaving them out. They were then checked on the requests of the next six months. Gradient boosting was 3% better by Brier score. I kept the curves, because anyone can check them by counting.</p>
+              <p>It cannot see an agency changing pace. Police took about twice as long over noise at home in early 2025, so "nine in ten" held for only 78% of those. And closed means the city closed the ticket. It does not mean the problem was fixed.</p>
+              <figure class="output">
+                <pre><code>Street light condition (DOT) in Queens. 438 requests,
+July 2023 to June 2025.
+Half are closed within 7 days, nine in ten within 8 months.
+After 9 days, about 34 in 100 are still open: longer than usual,
+and still common.
+From here, half are closed within another 48 days, nine in ten
+within another 19 months.</code></pre>
+                <figcaption>Output of <code>complaintwait check "broken street light" --open-days 9 --borough queens</code>, without its last line.</figcaption>
+              </figure>
+            </div>
+            <div class="entry-meta">
+              <p class="stack">Python, NumPy, pandas, scikit-learn, Typer</p>
+              <p><a href="https://github.com/Haider-Malik-dev/complaint-wait">Code on GitHub</a></p>
+            </div>
+          </div>
+        </details>
+
+        <details class="entry" id="voice-notes">
+          <summary>
+            <span class="entry-name">voice-notes</span>
+            <span class="entry-what">Searches voice messages by the words said in them and gives the file, the minute and the sentence</span>
+            <span class="entry-proof">The right recording out of 100 came first for 92% of 257 searches, and for 75% with loud noise</span>
+          </summary>
+          <div class="entry-body">
+            <div class="entry-text">
+              <p>It turns a folder of recordings into text with the Whisper speech model and searches that text, on your own computer. Whisper skipped whole sentences in messages of about a minute. Cutting them at pauses brought missing words down from 520 to 78 of 2,088.</p>
+              <p>A misheard name can still be found, but numbers are never matched loosely, because a price that is nearly right is wrong. It was tested on clean, read English. Real voice messages will do worse, and Urdu was not tested.</p>
+              <figure class="output">
+                <pre><code>PTT-20261203-WA0004.opus
+   0:01  The flat is at 14 Kestrel Road 2nd floor(?),
+         the blue door.
+         close match: heard 'kestrel' for 'kestral'
+(?) marks a word the transcriber was unsure of.</code></pre>
+                <figcaption>Output of <code>voicenotes search kestral rode</code> on four invented messages read by a computer voice. The last line is shortened.</figcaption>
+              </figure>
+            </div>
+            <div class="entry-meta">
+              <p class="stack">Python, faster-whisper, PyAV, SQLite FTS5, NumPy, Typer</p>
+              <p><a href="https://github.com/Haider-Malik-dev/voice-notes">Code on GitHub</a></p>
+            </div>
+          </div>
+        </details>
+
+        <details class="entry" id="roman-urdu">
+          <summary>
+            <span class="entry-name">roman-urdu</span>
+            <span class="entry-what">Writes Urdu typed in English letters in Urdu script, and finds a word however it was spelled</span>
+            <span class="entry-proof">Word error rate 15.9% on 4,880 sentences, against 49.8% for the best simple method</span>
+          </summary>
+          <div class="entry-body">
+            <div class="entry-text">
+              <p>There is no agreed way to type Urdu in English letters, so a shop that searches its messages for "shikayat" misses "shikaayat" and <bdi lang="ur">شکایت</bdi>. This model learned from pairs of Roman and Urdu words which letters stand for which. Searching by sound finds 78.1% of a word's other spellings, against 48.2% for edit distance.</p>
+              <p>Every word is read on its own, so it makes mistakes a reader would not: "subah" (morning) comes out as the word for province. It was tested on Wikipedia sentences that people typed out. Real chats, with more slang and English, were not measured.</p>
+              <figure class="output">
+                <pre><code>1: Bijli ka bill bohat zyada aya hai, meri shikayat darj karein
+   [shikayat 1.00]
+3: 3 din pehle shikaayat ki thi, abhi tak koi jawab nahi
+   [shikaayat 0.96]
+5: <bdi lang="ur">بجلی تین دن سے بند ہے، میری شکایت لکھ لیں</bdi>
+   [<bdi lang="ur">شکایت</bdi> 0.94]
+3 of 10 messages</code></pre>
+                <figcaption>Output of <code>romanurdu find shikayat</code> on ten invented messages, with line breaks added. It missed a fourth, spelled "shikyat".</figcaption>
+              </figure>
+            </div>
+            <div class="entry-meta">
+              <p class="stack">Python, NumPy, Typer</p>
+              <p><a href="https://github.com/Haider-Malik-dev/roman-urdu">Code on GitHub</a></p>
             </div>
           </div>
         </details>
