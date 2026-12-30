@@ -439,6 +439,21 @@ h3.group:first-of-type {
   overflow-x: auto;
 }
 
+.output .chart-scroll {
+  overflow-x: auto;
+  background: #fff;
+  border-radius: 6px;
+}
+
+/* Below this width the labels in the chart are too small to read, so it scrolls. */
+.output .chart-scroll img {
+  display: block;
+  width: 100%;
+  min-width: 34rem;
+  height: auto;
+  padding: 0.75rem;
+}
+
 .output table {
   border-collapse: collapse;
   font-family: var(--sans);

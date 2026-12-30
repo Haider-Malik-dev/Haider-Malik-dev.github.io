@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Malik Haider, software and AI engineer</title>
-  <meta name="description" content="Malik Haider is a full-stack engineer who builds LLM features into insurance software, plus open-source AI projects with their test results: document Q&amp;A, an MCP server for insurance data, claim frequency models, PII redaction, prompt injection checks, a read-only SQL agent, an API gateway, tracing, intent classification, invoice extraction, prompt evaluation and Claude Code skills. Also eleven animated concept websites in React.">
+  <meta name="description" content="Malik Haider is a full-stack engineer who builds LLM features into insurance software, plus open-source AI projects with their test results: document Q&amp;A, an MCP server for insurance data, smog forecasts, scam text triage, claim frequency models, leaf disease checks, PII redaction, prompt injection checks, a read-only SQL agent, an API gateway, tracing, intent classification, invoice extraction, prompt evaluation and Claude Code skills. Also eleven animated concept websites in React.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Malik Haider, software and AI engineer">
   <meta property="og:description" content="Full-stack engineer since 2022, mostly on insurance software, now building LLM features into it. Open-source AI projects with their test results.">
@@ -58,7 +58,7 @@
         <ol class="notes" aria-label="Notes">
           <li id="note-1" data-note="1">Migrated from CodeIgniter, including the quote engine, Stripe payments and partner portals. <a href="#platform">Details</a></li>
           <li id="note-2" data-note="2">Email, WhatsApp and live chat. <a href="#crm">Details</a></li>
-          <li id="note-3" data-note="3">Twelve so far. Each one is listed below with its measured result or its hard limits. <a href="#projects">See the list</a></li>
+          <li id="note-3" data-note="3">Fifteen so far. Each one is listed below with its measured result or its hard limits. <a href="#projects">See the list</a></li>
         </ol>
       </div>
     </section>
@@ -136,6 +136,58 @@ answerability gate: refuse when the best chunk's cosine similarity is below 0.65
           </div>
         </details>
 
+        <details class="entry" id="smog-forecast">
+          <summary>
+            <span class="entry-name">smog-forecast</span>
+            <span class="entry-what">Forecasts tomorrow's air pollution in Lahore, Karachi, Islamabad and Peshawar</span>
+            <span class="entry-proof">Average error 12% lower than assuming the last 24 hours repeat, over 1,265 city days it had not seen</span>
+          </summary>
+          <div class="entry-body">
+            <div class="entry-text">
+              <p>At 6 pm it forecasts the next day's PM2.5 with gradient boosting, and gives a range and the chance of a very unhealthy day. A test overwrites everything recorded after 6 pm and checks that no input changes.</p>
+              <p>Sudden jumps still catch it out. On 14 November 2024 Lahore measured 621&nbsp;µg/m³ and the forecast was 335. For warnings at a 50% chance, repeating the last 24 hours catches more of the 266 very unhealthy days, 222 against 207, with nearly twice the false alarms.</p>
+              <figure class="output">
+                <div class="chart-scroll">
+                  <img src="previews/lahore-november-2024.png" width="1229" height="701" loading="lazy" alt="Line chart of PM2.5 in Lahore for each day of November 2024. The forecast follows the measured values but stays below the peaks on 6 and 14 November.">
+                </div>
+                <figcaption>Forecast and measured PM2.5 in Lahore. The monitors stopped publishing to this archive in March 2025, so there is no live feed.</figcaption>
+              </figure>
+            </div>
+            <div class="entry-meta">
+              <p class="stack">Python, scikit-learn, pandas, OpenAQ, Open-Meteo, Typer</p>
+              <p><a href="https://github.com/Haider-Malik-dev/smog-forecast">Code on GitHub</a></p>
+            </div>
+          </div>
+        </details>
+
+        <details class="entry" id="scam-triage">
+          <summary>
+            <span class="entry-name">scam-triage</span>
+            <span class="entry-what">Sorts scam texts by type, names the pressure tactics and says what to do next</span>
+            <span class="entry-proof">Names the type of 80.7% of texts from scam campaigns it has never seen, against 60.0% for keyword rules</span>
+          </summary>
+          <div class="entry-body">
+            <div class="entry-text">
+              <p>Built on 22,033 English texts that people reported as scams, which it also groups into campaigns. Splitting them at random puts the same wording on both sides 46% of the time and gives 88.0%. Keeping each campaign on one side gives 80.7%, which is what to expect for a new text.</p>
+              <p>Below 60% confidence it says "Not sure". On unseen campaigns it is confident about 75% of texts and right on 90% of those. It does not decide whether a message is genuine, because there are too few genuine bank and delivery texts to learn from.</p>
+              <figure class="output">
+                <pre><code>Resembles: banking (100%)
+Because of: bank, card, account, today
+Tactic: authority, poses as someone you obey, such as a bank or
+        the government
+Tactic: time/urgency, sets a deadline so you act before you think
+Next: Check the account in the bank's own app, or call the number
+      printed on your card.</code></pre>
+                <figcaption>Output of <code>scamtriage check</code> for "Dear customer, your bank account will be blocked today. Update your card details here", with a link. The advice is shortened.</figcaption>
+              </figure>
+            </div>
+            <div class="entry-meta">
+              <p class="stack">Python, scikit-learn, SciPy, pandas, Typer</p>
+              <p><a href="https://github.com/Haider-Malik-dev/scam-triage">Code on GitHub</a></p>
+            </div>
+          </div>
+        </details>
+
         <details class="entry" id="claim-frequency">
           <summary>
             <span class="entry-name">claim-frequency</span>
@@ -166,6 +218,41 @@ answerability gate: refuse when the best chunk's cosine similarity is below 0.65
             <div class="entry-meta">
               <p class="stack">Python, scikit-learn, pandas, Typer</p>
               <p><a href="https://github.com/Haider-Malik-dev/claim-frequency">Code on GitHub</a></p>
+            </div>
+          </div>
+        </details>
+
+        <details class="entry" id="leaf-check">
+          <summary>
+            <span class="entry-name">leaf-check</span>
+            <span class="entry-what">Tells bean rust, angular leaf spot and healthy leaves apart from one phone photo, offline</span>
+            <span class="entry-proof">Answers 84.4% of 128 test photos and is right on 98.1% of those; for the rest it says "cannot tell"</span>
+          </summary>
+          <div class="entry-body">
+            <div class="entry-text">
+              <p>A small pretrained vision model turns the photo into numbers and a logistic regression names the disease. It asks for another photo when this one is dark, blurred or too small, and refuses leaves unlike the beans it learned from. It turned away all 208 photos of other plants, and no sick leaf got a confident "healthy".</p>
+              <p>My first limits refused every slightly blurred photo, although the model could read them. I noticed that in the test scores and set new limits on validation photos. It knows two diseases, and all the bean photos come from one collection in Uganda.</p>
+              <figure class="output">
+                <div class="table-scroll">
+                  <table>
+                    <thead>
+                      <tr><th scope="col">Test photos</th><th scope="col">Answered</th><th scope="col">Right when answered</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>As taken</td><td>84.4%</td><td>98.1%</td></tr>
+                      <tr><td>Compressed by a messaging app</td><td>82.0%</td><td>98.1%</td></tr>
+                      <tr><td>Half the light</td><td>84.4%</td><td>99.1%</td></tr>
+                      <tr><td>Slightly out of focus</td><td>79.7%</td><td>99.0%</td></tr>
+                      <tr><td>Badly out of focus</td><td>0.0%</td><td>none</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <figcaption>The same 128 photos each time, damaged on purpose. One photo is 0.8 points.</figcaption>
+              </figure>
+            </div>
+            <div class="entry-meta">
+              <p class="stack">Python, DINOv2, ONNX Runtime, scikit-learn, Pillow, Typer</p>
+              <p><a href="https://github.com/Haider-Malik-dev/leaf-check">Code on GitHub</a></p>
             </div>
           </div>
         </details>
