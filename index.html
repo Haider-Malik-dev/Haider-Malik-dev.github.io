@@ -103,7 +103,7 @@ answerability gate: refuse when the best chunk's cosine similarity is below 0.65
           <summary>
             <span class="entry-name">mcp-policy-server</span>
             <span class="entry-what">MCP server that lets an assistant search insurance policies, claims, quotes and policy wording</span>
-            <span class="entry-proof">177 tests pass, including stdio and HTTP sessions through the official MCP client</span>
+            <span class="entry-proof">194 tests pass, including stdio and HTTP sessions through the official MCP client</span>
           </summary>
           <div class="entry-body">
             <div class="entry-text">
@@ -140,12 +140,12 @@ answerability gate: refuse when the best chunk's cosine similarity is below 0.65
           <summary>
             <span class="entry-name">smog-forecast</span>
             <span class="entry-what">Forecasts tomorrow's air pollution in Lahore, Karachi, Islamabad and Peshawar</span>
-            <span class="entry-proof">Average error 12% lower than assuming the last 24 hours repeat, over 1,265 city days it had not seen</span>
+            <span class="entry-proof">Average error 13% lower than assuming the last 24 hours repeat, over 1,265 city days it had not seen</span>
           </summary>
           <div class="entry-body">
             <div class="entry-text">
               <p>At 6 pm it forecasts the next day's PM2.5 with gradient boosting, and gives a range and the chance of a very unhealthy day. A test overwrites everything recorded after 6 pm and checks that no input changes.</p>
-              <p>Sudden jumps still catch it out. On 14 November 2024 Lahore measured 621&nbsp;µg/m³ and the forecast was 335. For warnings at a 50% chance, repeating the last 24 hours catches more of the 266 very unhealthy days, 222 against 207, with nearly twice the false alarms.</p>
+              <p>Sudden jumps still catch it out. On 14 November 2024 Lahore measured 621&nbsp;µg/m³ and the forecast was 343. For warnings at a 50% chance, repeating the last 24 hours catches more of the 266 very unhealthy days, 222 against 208, with nearly twice the false alarms.</p>
               <figure class="output">
                 <div class="chart-scroll">
                   <img src="previews/lahore-november-2024.png" width="1229" height="701" loading="lazy" alt="Line chart of PM2.5 in Lahore for each day of November 2024. The forecast follows the measured values but stays below the peaks on 6 and 14 November.">
@@ -164,11 +164,11 @@ answerability gate: refuse when the best chunk's cosine similarity is below 0.65
           <summary>
             <span class="entry-name">scam-triage</span>
             <span class="entry-what">Sorts scam texts by type, names the pressure tactics and says what to do next</span>
-            <span class="entry-proof">Names the type of 80.7% of texts from scam campaigns it has never seen, against 60.0% for keyword rules</span>
+            <span class="entry-proof">Names the type of 81.1% of texts from scam campaigns it has never seen, against 61.7% for keyword rules</span>
           </summary>
           <div class="entry-body">
             <div class="entry-text">
-              <p>Built on 22,033 English texts that people reported as scams, which it also groups into campaigns. Splitting them at random puts the same wording on both sides 46% of the time and gives 88.0%. Keeping each campaign on one side gives 80.7%, which is what to expect for a new text.</p>
+              <p>Built on 22,033 English texts that people reported as scams, which it also groups into campaigns. Splitting them at random puts the same wording on both sides 46% of the time and gives 87.9%. Keeping each campaign on one side gives 81.1%, which is what to expect for a new text.</p>
               <p>Below 60% confidence it says "Not sure". On unseen campaigns it is confident about 75% of texts and right on 90% of those. It does not decide whether a message is genuine, because there are too few genuine bank and delivery texts to learn from.</p>
               <figure class="output">
                 <pre><code>Resembles: banking (100%)
@@ -561,7 +561,7 @@ retries on    1000/1000 (100.0%)</code></pre>
           <summary>
             <span class="entry-name">agent-skills</span>
             <span class="entry-what">Four Claude Code skills that check an AI project before it goes public</span>
-            <span class="entry-proof">162 tests pass; how reliably Claude picks the right skill is not measured</span>
+            <span class="entry-proof">225 tests pass; how reliably Claude picks the right skill is not measured</span>
           </summary>
           <div class="entry-body">
             <div class="entry-text">
