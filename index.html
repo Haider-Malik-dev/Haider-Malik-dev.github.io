@@ -246,12 +246,12 @@ within another 19 months.</code></pre>
           <summary>
             <span class="entry-name">roman-urdu</span>
             <span class="entry-what">Writes Urdu typed in English letters in Urdu script, and finds a word however it was spelled</span>
-            <span class="entry-proof">Word error rate 15.9% on 4,880 sentences, against 49.8% for the best simple method</span>
+            <span class="entry-proof">Word error rate 13.0% on 4,880 sentences, against 49.6% for the best simple method</span>
           </summary>
           <div class="entry-body">
             <div class="entry-text">
               <p>There is no agreed way to type Urdu in English letters, so a shop that searches its messages for "shikayat" misses "shikaayat" and <bdi lang="ur">شکایت</bdi>. This model learned from pairs of Roman and Urdu words which letters stand for which. Searching by sound finds 78.1% of a word's other spellings, against 48.2% for edit distance.</p>
-              <p>Every word is read on its own, so it makes mistakes a reader would not: "subah" (morning) comes out as the word for province. It was tested on Wikipedia sentences that people typed out. Real chats, with more slang and English, were not measured.</p>
+              <p>Each word is weighed with the ones next to it, which brought the error rate down from 15.8%. What it knows about neighbours comes from Wikipedia, so it still makes mistakes a reader would not: "subah" (morning) can come out as the word for province. It was tested on Wikipedia sentences that people typed out. Real chats, with more slang and English, were not measured.</p>
               <figure class="output">
                 <pre><code>1: Bijli ka bill bohat zyada aya hai, meri shikayat darj karein
    [shikayat 1.00]
