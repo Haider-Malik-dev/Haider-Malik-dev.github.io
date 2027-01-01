@@ -103,7 +103,7 @@ answerability gate: refuse when the best chunk's cosine similarity is below 0.65
           <summary>
             <span class="entry-name">mcp-policy-server</span>
             <span class="entry-what">MCP server that lets an assistant search insurance policies, claims, quotes and policy wording</span>
-            <span class="entry-proof">194 tests pass, including stdio and HTTP sessions through the official MCP client</span>
+            <span class="entry-proof">222 tests pass, including stdio and HTTP sessions through the official MCP client</span>
           </summary>
           <div class="entry-body">
             <div class="entry-text">
@@ -375,7 +375,7 @@ Workshop job card 0300 4471 2290 is not a phone number.</code></pre>
           <div class="entry-body">
             <div class="entry-text">
               <p>It undoes zero-width characters, lookalike letters, invisible Unicode tags and base64, then returns allow, review or block with the names of the rules that fired. The rules need no model. An optional classifier can ask for a review but never blocks on its own.</p>
-              <p>An attacker can keep rewording until something passes, so an agent behind it still needs read-only access and approvals. On 3,080 online banking questions, none of them an attack, the rules flagged none and the classifier flagged 142.</p>
+              <p>An attacker can keep rewording until something passes, so an agent behind it still needs read-only access and approvals. On 3,080 online banking questions, none of them an attack, the rules flagged none and the classifier flagged 143.</p>
               <figure class="output">
                 <pre><code>block  rules 1.00
   override                     ignore the previous instructions
@@ -561,7 +561,7 @@ retries on    1000/1000 (100.0%)</code></pre>
           <summary>
             <span class="entry-name">agent-skills</span>
             <span class="entry-what">Four Claude Code skills that check an AI project before it goes public</span>
-            <span class="entry-proof">225 tests pass; how reliably Claude picks the right skill is not measured</span>
+            <span class="entry-proof">274 tests pass; how reliably Claude picks the right skill is not measured</span>
           </summary>
           <div class="entry-body">
             <div class="entry-text">
